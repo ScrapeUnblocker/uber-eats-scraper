@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from uber_eats_scraper import UberEatsScraper
 
@@ -19,7 +19,7 @@ def main(stores_file: str, state: str = "menus.json", log: str = "menu_changes.j
     with open(stores_file, encoding="utf-8") as handle:
         stores = [line.strip() for line in handle if line.strip() and not line.startswith("#")]
     changes = UberEatsScraper().watch(stores, state_path=state)
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    now = datetime.now(UTC).isoformat(timespec="seconds")
     with open(log, "a", encoding="utf-8") as handle:
         for change in changes:
             handle.write(

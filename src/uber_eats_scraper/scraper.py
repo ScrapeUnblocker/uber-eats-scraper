@@ -15,8 +15,8 @@ from __future__ import annotations
 
 import logging
 import time
-from collections.abc import Iterable, Iterator
-from typing import Any, Callable
+from collections.abc import Callable, Iterable, Iterator
+from typing import Any
 
 from .errors import InputError, NotFoundError, ParseError
 from .models import ItemDetails, Link, Listing, MenuChange, MenuItem, Store, StoreSummary
